@@ -1,0 +1,37 @@
+{
+  "name": "midnight-notary",
+  "version": "1.0.0",
+  "description": "Zero-DUST On-Chain Document Notarization, Timestamping & Counter-Sign Receipt API + CLI on Midnight Mainnet & Preview, powered by DARIA (https://dariait.com).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "midnight-notary": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/start.js",
+    "dev": "tsx watch src/start.ts",
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "midnight-network",
+    "notarization",
+    "proof-of-existence",
+    "sha256",
+    "zero-dust",
+    "compact-v3",
+    "countersign",
+    "daria"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.12"
+  }
+}
