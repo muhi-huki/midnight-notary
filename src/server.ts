@@ -64,7 +64,18 @@ function extractBearerToken(authHeader: string | undefined): string | undefined 
   return m?.[1];
 }
 
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function buildLandingHtml(gatewayBaseUrl: string, defaultNetwork: MidnightNetwork): string {
+  const safeGatewayUrl = escapeHtml(gatewayBaseUrl);
+  const safeDefaultNet = escapeHtml(defaultNetwork);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -85,23 +96,23 @@ function buildLandingHtml(gatewayBaseUrl: string, defaultNetwork: MidnightNetwor
 <body>
   <span class="tag">OPEN-SOURCE REFERENCE API · POWERED BY DARIA</span>
   <h1>Midnight Zero-DUST Notarization &amp; Counter-Sign Receipt API</h1>
-  <p>Anchor SHA-256 document digests, software release checksums, or AI agent audit receipts on Midnight (default network: <code>${defaultNetwork}</code>) with <code>0 DUST</code> and zero wallet setup — powered by <a href="${gatewayBaseUrl}">${gatewayBaseUrl}</a>.</p>
+  <p>Anchor SHA-256 document digests, software release checksums, or AI agent audit receipts on Midnight (default network: <code>${safeDefaultNet}</code>) with <code>0 DUST</code> and zero wallet setup — powered by <a href="${safeGatewayUrl}">${safeGatewayUrl}</a>.</p>
 
   <div class="card">
     <strong>Quickstart Endpoints</strong>
     <pre><code># 1. Anchor a SHA-256 digest on Midnight (hashes text locally; only 32-byte digest goes on-chain)
 curl -sS -X POST http://localhost:8788/v1/notarize \\
   -H 'Content-Type: application/json' \\
-  -d '{"text":"Release v1.0.0 artifact checksum verified","network":"${defaultNetwork}"}'
+  -d '{"text":"Release v1.0.0 artifact checksum verified","network":"${safeDefaultNet}"}'
 
 # 2. Verify a notarization dealId against an expected SHA-256 digest
-curl -sS "http://localhost:8788/v1/verify/&lt;DEAL_ID&gt;?sha256=&lt;64_HEX_SHA256&gt;&amp;network=${defaultNetwork}"
+curl -sS "http://localhost:8788/v1/verify/&lt;DEAL_ID&gt;?sha256=&lt;64_HEX_SHA256&gt;&amp;network=${safeDefaultNet}"
 
 # 3. Optional Party B counter-signature on Midnight
 curl -sS -X POST http://localhost:8788/v1/notarizations/&lt;DEAL_ID&gt;/countersign \\
   -H 'Content-Type: application/json' \\
-  -d '{"text":"Approved &amp; counter-signed by Party B","tradeSecret":"&lt;TRADE_SECRET&gt;","network":"${defaultNetwork}"}'</code></pre>
-    <p>OpenAPI 3.1 spec: <a href="/openapi.json"><code>/openapi.json</code></a> · Upstream gateway: <a href="${gatewayBaseUrl}">${gatewayBaseUrl}</a></p>
+  -d '{"text":"Approved &amp; counter-signed by Party B","tradeSecret":"&lt;TRADE_SECRET&gt;","network":"${safeDefaultNet}"}'</code></pre>
+    <p>OpenAPI 3.1 spec: <a href="/openapi.json"><code>/openapi.json</code></a> · Upstream gateway: <a href="${safeGatewayUrl}">${safeGatewayUrl}</a></p>
   </div>
 </body>
 </html>`;
