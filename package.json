@@ -1,7 +1,7 @@
 {
   "name": "midnight-notary",
   "version": "1.0.0",
-  "description": "Zero-DUST On-Chain Document Notarization, Timestamping & Counter-Sign Receipt API + CLI on Midnight Mainnet & Preview, powered by DARIA (https://dariait.com).",
+  "description": "Zero-DUST On-Chain Document Notarization, Timestamping & Counter-Sign Receipt API + CLI on Midnight Mainnet & Preview, powered by DARIA (https://night.dariait.com).",
   "license": "MIT",
   "type": "module",
   "engines": {

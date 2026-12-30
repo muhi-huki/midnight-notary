@@ -115,8 +115,8 @@ export class DariaNotaryClient {
   private readonly fetchImpl: typeof fetch;
 
   constructor(options?: DariaNotaryClientOptions) {
-    const base = (options?.gatewayBaseUrl ?? 'https://dariait.com').trim().replace(/\/+$/, '');
-    this.gatewayBaseUrl = base || 'https://dariait.com';
+    const base = (options?.gatewayBaseUrl ?? 'https://night.dariait.com').trim().replace(/\/+$/, '');
+    this.gatewayBaseUrl = base || 'https://night.dariait.com';
     this.defaultNetwork = options?.defaultNetwork ?? 'preview';
     this.apiToken = options?.apiToken?.trim() || undefined;
     this.timeoutMs = options?.timeoutMs ?? 90_000;
@@ -132,7 +132,7 @@ export class DariaNotaryClient {
   private headers(apiTokenOverride?: string, extra?: Record<string, string>): Record<string, string> {
     const tok = apiTokenOverride?.trim() || this.apiToken;
     return {
-      'User-Agent': 'midnight-notary/1.0 (+https://dariait.com)',
+      'User-Agent': 'midnight-notary/1.0 (+https://night.dariait.com)',
       Accept: 'application/json',
       ...(tok ? { Authorization: `Bearer ${tok}` } : {}),
       ...extra,

@@ -3,7 +3,7 @@ import { sha256File } from './digest.js';
 import { DariaNotaryClient, type MidnightNetwork } from './notary-client.js';
 
 function usage(): void {
-  console.log(`Midnight Zero-DUST On-Chain Notary & Counter-Sign CLI (powered by https://dariait.com)
+  console.log(`Midnight Zero-DUST On-Chain Notary & Counter-Sign CLI (powered by https://night.dariait.com)
 
 Usage:
   midnight-notary hash (--file <path> | --text <string>)
@@ -12,7 +12,7 @@ Usage:
   midnight-notary verify <dealId> [--file <path> | --text <string> | --sha256 <64-hex>] [--reply-sha256 <64-hex>] [--tx <txId>] [--network preview|mainnet]
 
 Environment:
-  DARIA_GATEWAY_URL   Upstream DARIA gateway (default: https://dariait.com)
+  DARIA_GATEWAY_URL   Upstream DARIA gateway (default: https://night.dariait.com)
   DARIA_API_TOKEN     Optional Bearer token for higher daily submission quotas`);
 }
 
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
   const wait = args.includes('--wait');
 
   const client = new DariaNotaryClient({
-    gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://dariait.com',
+    gatewayBaseUrl: process.env.DARIA_GATEWAY_URL || 'https://night.dariait.com',
     apiToken: process.env.DARIA_API_TOKEN,
     defaultNetwork: network,
   });

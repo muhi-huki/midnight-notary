@@ -114,7 +114,7 @@ describe('DariaNotaryClient & REST Server', () => {
     });
 
     const client = new DariaNotaryClient({
-      gatewayBaseUrl: 'https://dariait.com',
+      gatewayBaseUrl: 'https://night.dariait.com',
       defaultNetwork: 'preview',
       fetchImpl: fetchMock as unknown as typeof fetch,
     });
